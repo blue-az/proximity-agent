@@ -1,0 +1,9 @@
+numpy
+pandas
+pyyaml
+matplotlib
+scipy
+pyserial
+mujoco
+pytest
+# labwired — the LabWired pyo3 binding (build/install from github.com/w1ne/labwired-core); not on PyPI

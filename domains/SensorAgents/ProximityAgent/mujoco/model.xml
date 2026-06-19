@@ -1,0 +1,29 @@
+<mujoco model="proximity_spike">
+  <compiler angle="degree"/>
+  <option timestep="0.002" gravity="0 0 0"/>
+
+  <default>
+    <geom rgba="0.5 0.5 0.8 1"/>
+    <site size="0.015" rgba="1 1 0 1"/>
+  </default>
+
+  <worldbody>
+    <light pos="1 1 3" dir="-1 -1 -2"/>
+
+    <body name="torso" pos="0 0 1.0">
+      <geom name="torso_geom" type="capsule" fromto="0 0 0 0 0 0.5" size="0.08" rgba="0.3 0.5 0.8 1"/>
+      <site name="shoulder" pos="0 0 0.5" rgba="1 0 0 1"/>
+
+      <body name="thigh" pos="0 0 0">
+        <joint name="hip" type="hinge" axis="0 -1 0" range="-30 180"/>
+        <geom name="thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.45" size="0.05" rgba="0.5 0.3 0.8 1"/>
+
+        <body name="shin" pos="0 0 -0.45">
+          <joint name="knee" type="hinge" axis="0 -1 0" range="0 150"/>
+          <geom name="shin_geom" type="capsule" fromto="0 0 0 0 0 -0.45" size="0.04" rgba="0.5 0.3 0.8 1"/>
+          <site name="knee" pos="0 0 0" rgba="0 1 0 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

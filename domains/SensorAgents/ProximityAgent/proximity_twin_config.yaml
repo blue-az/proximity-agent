@@ -1,0 +1,30 @@
+name: "proximity-twin-board"
+chip: "/home/blueaz/Python/Evaluation/labwired-core/configs/chips/stm32f401.yaml"
+external_devices:
+  - id: "proximity"
+    type: "shm_i2c"
+    connection: "i2c1"
+    config:
+      i2c_address: 0x24
+      shm_path: "/tmp/labwired_proximity_imu"
+      size: 128
+peripherals:
+  - id: "i2c1"
+    type: "i2c"
+    base_address: 0x40005400
+    size: "1KB"
+    irq: 31
+physics:
+  enabled: false
+  speed_of_sound_mps: 343.0
+  min_measurement_period_us: 60
+  i2c_bus_clock_hz: 100000
+  i2c_bytes_per_transaction: 4
+  mcu_clock_hz: 84000000
+noise:
+  enabled: false
+  seed: 42
+  quantization_stddev_mm: 0.0
+  bit_flip_probability_per_byte: 0.0
+  drop_probability_per_sample: 0.0
+  drop_timeout_cycles: 50000

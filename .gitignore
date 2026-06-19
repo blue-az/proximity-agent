@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.o
+*.so
+target/
+node_modules/
+*.egg-info/

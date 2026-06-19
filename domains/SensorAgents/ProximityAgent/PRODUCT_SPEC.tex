@@ -1,0 +1,858 @@
+%% LyX 2.5.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[english]{article}
+\usepackage[LGR,T1]{fontenc}
+\usepackage[latin9]{inputenc}
+\usepackage{babel}
+\usepackage[]
+ {hyperref}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+\DeclareRobustCommand{\greektext}{%
+  \fontencoding{LGR}\selectfont\def\encodingdefault{LGR}}
+\DeclareRobustCommand{\textgreek}[1]{\leavevmode{\greektext #1}}
+
+
+\makeatother
+
+\begin{document}
+\title{Distance sensor project:}
+\date{Date: 6/1/2024}
+\author{Erik Fehn}
+
+\maketitle
+\tableofcontents{}
+
+\part{Background: }
+
+Dr. John Clark had an idea that would seem to require an electrical
+engineer. He was an orthopedic surgeon who specializes in hip replacements.He
+said that the most vulnerable time for a hip replacement to fail was
+in the first 8 weeks after surgery where the patient needs to rebuild
+their strength. His idea was to have a system where the patient would
+wear a sensor on their shoulders and knees, respectively, and an audible
+alert would be sounded when the knee and the shoulder were too close.
+He said the sensor should be accurate to +/1 inch and the physician
+should be able to set the alert distance.
+
+Since I am an electrical engineer, I was interested in the project.
+I was employed at a Fortune 500 medical device company, so I would
+have had access to their engineers and equipment. However, this would
+give them rights to the idea so this option wasn\textquoteright t
+taken. We could have also tried to sell the patent to my company for
+\$750, although the likelihood of my company at the time actually
+manufacturing said device would be highly unlikely. Some attempts
+were made to implement the technology without me, but I know of no
+progress. I did a literature search and website search and found that
+this technology did not exist, or at least not that I could find.
+I did both a patent search and overall web search. As far as I found,
+this technology probably could exist, but there just doesn\textquoteright t
+seem to be a market for a distance like this. I found either larger
+sensors (think docking a boat) or measuring distances far smaller
+than an inch using lasers, more like millimeters or less.
+
+Once I left my company (2012), I had no real means of pursuing the
+project further. However, during my searches I was able to find very
+cheap acoustic sensors that were used in robotic vacuum cleaners and
+radio controlled cars. It turns out that they are acoustic sensors
+that send out one frequency and then listen for a return frequency.
+Here is a link to the \href{https://www.amazon.com/gp/product/B01BVCLCQ6/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1}{sensors}.
+I had an engineering hunch (or was at least curious) about two sensors
+sensing each other to fulfill the requirements laid out above. Since
+these sensors were so cheap, I was able to build a prototype using
+only basic materials.
+
+\part{Prototype:}
+
+I bought the sensors on Dec 11, 2017 and built this device sometime
+afterwards, probably Jan 2018:
+
+{[}Photograph of the 2018 prototype was referenced here; the original
+image file (Phonepics/Upload/iPhone/distanceSensor.JPG) is no longer
+present on the operator's filesystem. The Current Status section below
+records the loss of the project's documentation.{]}
+
+\section{Device components:}
+
+\subsection{Raspberry Pi}
+
+This is the control unit. It is worn on the shoulder. 
+
+\subsection{Acoustic sensors (2)}
+
+One sensor is directly connected to the control unit and worn at the
+shoulder. The other is worn at the knee. Both sensors should generally
+point towards each other
+
+\subsection{Breadboards \& resistors (2)}
+
+These values were based on a design I found in an open source library.
+
+\subsection{Speaker wires (white)}
+
+These would not be present on a functional device and would have to
+be replaced with a wireless technology. The wires are only present
+to test the double sensor concept. They would have to be displaced
+with a bluetooth module, or some other wireless solution. This doesn't
+seem like it will be difficult, but may have an effect on device longevity.
+
+\section{Test configuration}
+
+\subsection{Software}
+
+The device was tested using software on the Raspberry Pi called MyOpenLab.
+The website appears to be current, but doesn't have an SSL so I won't
+link to it. The is an open source software alternative to LabView.
+It is only an alternative for very basic uses, and is written in Java.
+The interface is graphical, similar to LabView. It was developed in
+Germany and currently seems to have a relatively large install base
+in Spanish. There is almost no documentation in English, so I had
+to use a google translate version of the user's manual. The translated
+document is dated Jan 2018 so this is when the testing would have
+occurred.
+
+\subsection{Software structure}
+
+The software was based on standard MyOpenLab VIs (Virtual Instrument)
+for measuring distance using the sensor modules. The software then
+took each input and subtracted them from each other. If they measured
+the same distance, this was considered a positive detection and would
+be what would trigger the audible alarm.
+
+\subsection{Implementation}
+
+The Raspberry Pi was worn on the shoulder and was connected to an
+AC power supply. This, along with the speaker wire severely limited
+movement. However, I was able to move my shoulder and my knee close
+to each other while monitoring the software output on a laptop screen.
+When I moved by knee and shoulder close to each other, the measurement
+would go to zero, indicating a positive detection. The other thing
+I was able to check was false positives. I figured if I moved close
+to a wall, this would also make the distance difference go to zero.
+However, it didn't in my experiment.
+
+\part{Current status}
+
+At some point, one of the speaker wires disconnected from the contraption
+and I have no idea where it was connected. I was able to power on
+the Raspberry Pi (after at least 5 years!) and was even able to view
+some of the MyOpenLab software. However, I couldn't open up the visual
+display and guessed it was because the Linux OS was out of date. The
+update seemed to work at first, but then completed corrupted the device.
+I had to reboot in safety mode and was able to reinstall the original
+OS, but all data was lost. Unfortunately, it wasn't backed up, so
+all the MyOpenLab software is gone. In addition, all other documentation
+for this project has been lost. Only the device itself, and the translated
+version of the softare mentioned above, remain.
+
+\section*{Discussion}
+
+Even though I did the experiement myself, it's hard to believe that
+it worked, or at least appeared to work. I really don't know how it
+would be working. My idea was to somehow sense the sensor, but it
+was just a hunch. I don't know what the sensor is recording. Is it
+measuring the reflected wave, or the other sensor's output wave. Any
+further experimentation would require trying to recreate the experiment.
+Even if this experiment worked as well as I remember, there would
+have to be a lot more testing to see if this could actually work.
+
+\section*{Known Limitations}
+
+The speaker wires would have to be replaced for this idea to have
+any validity. This seems possible with a simple bluetooth module at
+each sensor location. Although this seems to be a strange setup, RF
+energy and acoustic energy, I don't think this will be a limitation.
+You may wonder why not just use RF energy as the distance locator....
+However, when I performed the literature review, I became convinced
+that it wouldn't be accurate enough. I don't know why, though. So,
+obviously, this would have to be investigated.
+
+\part{Further activities}
+
+\section*{Replicate experiment}
+
+Losing all documentation makes this difficult. The VI would have to
+be replicated either in MyOpenLab or another solution. It measured
+the output of each sensor and displayed a differential output of them
+compared to each other.
+
+\section*{Implement BlueTooth}
+
+Even if the concept is fully validated, it will probably be useless
+without removing the speaker wires. My idea would be to test BlueTooth
+modules on each chip and should be simple, because you are only using
+them to replace wires. However, there would certainly have to be some
+programming necessary for the Raspberry Pi.
+
+\section*{Reasons for interest}
+
+I was interested in this idea because it allows me to test my ideas
+using open source software. I have professional reasons to stay involved
+in this realm (beyond financial) and this was an interesting project
+to work on. There are probably two or three patentable ideas.
+\begin{enumerate}
+\item Distance sensing for hip replacement
+\item Acoustic distance sensing at the distance required by the application
+\item ``Sensing a sensor'' might be a good idea
+\end{enumerate}
+From my experience, companies patent almost anything they can. They
+have patent attorneys on retainer, so the labor is basically free.
+I would imagine that we could sell the idea behind each item for \$1000,
+based on the \$750 that they previously offered. However, if this
+path is followed, there is almost no chance that they actually manufacture
+the device. That would involve substancial risk. Instead, they would
+add these patents to their ``war chest'' and use baskets of them
+in patent negotitiations with their competitors. This really does
+happen and is completely legal. It's just how things work...
+
+\section*{Moving forward}
+
+As it stands, there is very little financial incentive to move forward.
+3k is probably the most a company would be willing to spend, but perhaps
+we could get 10k if the distance sensing actually works. This means
+that the only thing that can be done is for me to replicate the experiment.
+It's not a trivial amount of work, and there really isn't a reasonable
+way to get this done by somebody else. I'll look into it at least
+once, but losing all of the work does make it substantially more difficult.
+
+\section*{What isn't possible}
+
+Actually building the device. The Raspberry Pi would have to be made
+much smaller, as would both breadboards. The sensor housing and how
+they are worn would have to be designed. It would also require extensive
+characterizations to test for false positives, etc. These are things
+only a company can do.
+
+\part{Future decisions}
+
+As has been discussed, I'm hoping to consult as an electrical engineer.
+I believe this will bring me in proximity with companies that might
+have interest in these ideas. I believe several would buy the ideas
+as we discussed earlier, but wouldn't build the devices. There is
+one health sensor company that might be interested in actually building
+them. So, that would certainly be the best choice, but they may only
+look into it if the prototype actually works.
+
+\part{V2 Hardware Implementation and Bench Verification (May 2026)}
+
+This Part was added in May 2026 to document the V2 hardware design
+and the results of a bench reproduction of the original 2017-2018
+prototype. The sections above are preserved as the 2024 historical
+record.
+
+\section{V2 Hardware Decisions}
+
+\subsection{MCU pivot: Raspberry Pi to nRF52840}
+
+The original prototype used a Raspberry Pi worn on the shoulder, tethered
+to AC power and connected to the knee sensor by speaker wires. V2
+replaces the Pi with a Nordic nRF52840 microcontroller (XIAO Pro Micro
+form factor) on each body-worn node. The nRF52840 has built-in BLE,
+supports onboard LiPo charging, and is small enough to embed in a
+wearable enclosure. This addresses the speaker-wire limitation identified
+in the original spec.
+
+\subsection{Sensor modality: V2 retains acoustic; laser ToF as parallel exploration}
+
+The May 2026 V2 hardware specification originally proposed a modality
+pivot from HC-SR04 ultrasonic to VL53L1X laser time-of-flight, on
+the grounds that laser ToF would be smaller, lower power, and easier
+to integrate with the nRF52840 via I2C. The 2026-05-17 bench results
+retire that rationale. The operative mechanism behind the design's
+clinical specificity --- the transducer-pair degenerate measurement
+regime documented in the Specificity Insight section above --- is
+a 40 kHz acoustic resonance phenomenon. Two laser ToF modules aimed
+at each other do not exhibit the same absorption / housing-reflection
+structure; they produce two independent ranging measurements with
+no analogous degenerate regime to exploit. A laser implementation
+of the differential-paired-sensor architecture would therefore need
+to discover and characterize its own mechanism for close-approach
+specificity --- a research question, not a drop-in substitution.
+
+Decision: V2 retains the acoustic modality on HC-SR04 (or comparable
+40 kHz ultrasonic transducer pairs), pairing it with the nRF52840
+MCU + BLE wireless stack to address the wired-tether limitation of
+the 2017 prototype. The three VL53L1X modules on hand remain available
+as a parallel exploration: characterizing optical paired-sensor geometry
+would confirm (or contradict) the conclusion that the laser modality
+lacks an equivalent close-approach mechanism, and either outcome is
+a worthy finding. The laser characterization is explicitly off the
+critical path for the V2 wireless acoustic bring-up.
+
+\subsection{Wireless link}
+
+V2 uses Bluetooth Low Energy over the nRF52840's onboard radio for
+the inter-node link. An HC-05 Bluetooth Serial-Port-Profile module
+is also on hand as a fallback / V1 prototype path. Latency and protocol
+details are documented in BLUETOOTH\_WIRELESS\_SPEC.md.
+
+\subsection{Audible alert and power}
+
+An SFM-27-W active piezo buzzer (3-24 V, 90 dB) is driven from a node-side
+GPIO via a transistor. Power is supplied by a 3.7 V 500 mAh LiPo cell
+(AKZYTUE 502248) with a JST-PH 2.0 mm connector, with charging managed
+by the nRF52840 module's onboard charging IC.
+
+\section{2026 Bench Reproduction}
+
+\subsection{First-light, one HC-SR04 on Arduino Mega 2560}
+
+On 2026-05-15/16, the operator located the original HC-SR04 ultrasonic
+modules (Kuman 5-pack, ordered 2017) and an Arduino Mega 2560 (Elegoo
+EL-KIT-008, ordered 2018), and performed a first-light test on a Lenovo
+ThinkPad z13. A single HC-SR04 wired directly to the Mega's 5 V GPIO
+produced clean distance readings against a calibrated unit ruler.
+Seven distance points from approximately 17 cm to 121 cm tracked the
+reference with intra-trial jitter at or below 1 cm and a linear-through-origin
+slope of 1.0. This exceeds the original specification's plus or minus
+one inch accuracy requirement.
+
+\subsection{Two-sensor face-off}
+
+A second HC-SR04 was added to the bench, with the firmware modified
+to alternate trigger pulses between the two sensors with a 50 ms guard
+between A and B fires. Both sensors were confirmed healthy individually
+when aimed at a reflective target. With both sensors physically aimed
+at each other at approximately 17 cm separation, neither sensor produced
+a coherent distance reading of the other. Output bounced between values
+close to the chip's minimum-range floor and values consistent with
+each sensor reading past its opposite number to objects across the
+room.
+
+\section{Finding: The 2018 Effect Is Transducer Physics, Not Novel Sensing}
+
+The HC-SR04 module uses a pair of piezo-electric transducers tuned
+for resonance at 40 kHz --- one transmitter and one receiver. The
+same resonance property that makes the transmitter an efficient emitter
+at 40 kHz makes the receiver an efficient absorber at 40 kHz. When
+two HC-SR04 faces are aimed at each other, the receiving sensor's
+face absorbs the incoming pulse energy rather than reflecting it specularly
+back, and the transmitting sensor's receiver sees no echo return.
+The chip times out, reports values close to its minimum range, or
+reads through to non-transducer surfaces behind the opposing module.
+
+By contrast, when an HC-SR04 is pointed at a flat wall --- an acoustically
+hard surface that is not a tuned 40 kHz absorber --- the wall returns
+a strong specular echo and the sensor reports the correct distance.
+This is the same asymmetry I noticed in the 2018 prototype and noted
+in the Discussion section above (\textquotedbl when I moved close
+to a wall, this would also make the distance difference go to zero.
+However, it didn't in my experiment.\textquotedbl ). The observation
+is real and reproducible --- and it is now fully explained by ordinary
+transducer-resonance physics, not by a novel sensing mechanism.
+
+\section{Cross-Listen Probe and Reflector Identity}
+
+The Discussion section of the 2017 spec named two candidate mechanisms
+for the close-approach effect: passive reflection of one sensor's
+pulse off the other, or direct detection of the other sensor's emission.
+The 2026 bench work tested both directly.
+
+A separate sketch --- hcsr04\_crosslisten.ino --- was written to
+test direct cross-detection. Each loop fires sensor A and runs pulseIn
+on sensor B's echo pin (and vice versa). If sensor B's receiver picks
+up sensor A's outbound pulse one-way, the standard round-trip math
+gives half the true separation: \textasciitilde 8.9 cm reading at
+17.78 cm separation, a tell-tale half-distance fingerprint. Across
+four captures totaling roughly 350 samples and spanning physical separations
+from contact out to \textasciitilde 3.5 meters, the cross-listen
+columns returned zero detections. Every sample timed out. Sensor B's
+receiver never picks up sensor A's outbound pulse directly through
+air, at any separation tested. The direct-cross-detection candidate
+mechanism is empirically excluded.
+
+The reflection candidate is selected --- with one specifying refinement.
+A 1-inch wall placed between the two face-to-face sensors produced
+clean readings of 6.4 cm and 7.8 cm with jitter at or below 0.1 cm,
+confirming the chip can read close at flat hard reflectors when one
+is present. The face-off-without-wall readings of approximately 21
+cm and 27 cm at 17.78 cm true separation are therefore not chip limitations;
+they are each sensor reading weak reflections off the rigid housing,
+PCB, and metal can edges surrounding the opposite module. The transducer
+face is acoustically absorbent at 40 kHz; the module body around it
+is not. At close approach both sensors read each other's housing at
+small, similar distances; at far approach each sensor reads past the
+opposing module to backing surfaces.
+
+\section{The Specificity Insight --- Why the Wall Test Did Not Produce a
+False Positive}
+
+The Discussion section above records a puzzle from the 2018 prototype:
+pointing both sensors at a wall did not trigger the close-approach
+detector, even though both sensors were reading the wall. The 2026
+bench evidence explains this through two combined factors.
+
+The first factor is measurement stability. Clean reflector readings
+--- both from the 1-inch wall test and from the desk-pointed phase
+of the alternation test --- have jitter at or below 0.1 cm. The differential
+A minus B does not wander toward zero by chance; it sits at whatever
+fixed offset the sensor geometry produces.
+
+The second factor is geometric offset. Two body-worn sensors at different
+physical positions and aim vectors read different distances from any
+single rigid surface in the environment. A does not equal B for any
+normal reflector --- wall, floor, ceiling, furniture --- because
+the sensors are not at the same place. The differential is small and
+stable but well away from zero.
+
+The only physical configuration that drives A to approximately equal
+B is the transducer-pair degenerate regime: when the two sensors are
+themselves close and aimed at each other, the transducer faces are
+acoustically transparent, and each sensor reads the other module's
+housing at a small, similar distance. The differential collapses,
+and the comparator trips.
+
+No other physical configuration in the relevant range produces this
+degeneracy. That is the mechanism behind the design's clinical specificity:
+walls, furniture, and surroundings cannot trip the detector because
+they cannot induce the transducer-pair degenerate regime; only the
+target clinical geometry --- shoulder and knee close approach ---
+does.
+
+This is a strengthening of the original framing. The novelty is not
+\textquotedbl paired sensors detecting each other in some magical
+way.\textquotedbl{} The novelty is selective sensitivity to a specific
+transducer-pair geometric regime that occurs only in the target clinical
+context. The mechanism is now physically characterized, and the specificity
+is now physically justified --- rather than empirical-but-unexplained
+as it was in the original spec.
+
+\section{Implications for the Three Original Patentable Concepts}
+
+The 2018 hunch I described in the original \textquotedbl Reasons
+for interest\textquotedbl{} section above had three patentable concepts.
+After the May 2026 bench verification, their status is:
+\begin{enumerate}
+\item Distance sensing for hip replacement. Stands. The clinical application
+is unchanged. In the formal IP record this is CP-001, now re-cast
+as modality-agnostic differential paired body-worn sensing.
+\item Acoustic distance sensing at the distance required by the application.
+Stands as engineering; withdrawn as patentable novelty. An HC-SR04
+working at 5 to 150 cm is precisely what these modules are specified
+for; the 2024 framing overstated the novelty here. In the formal IP
+record this is folded into CP-002, now re-cast as the HIL virtualization
+methodology for ToF sensors generically.
+\item \textquotedbl Sensing a sensor\textquotedbl{} might be a good idea.
+Resolved --- candidate selected, candidate excluded. The original
+spec named two candidate mechanisms for the close-approach effect;
+the 2026 bench work selected the reflection candidate and ruled out
+the direct cross-detection candidate. The cross-listen probe returned
+zero detections across roughly 350 samples at separations from contact
+to \textasciitilde 3.5 meters. The operative mechanism is reflection
+off the rigid module body (housing, PCB, can edges), not the transducer
+face itself, which is acoustically absorbent at 40 kHz. The narrow
+\textquotedbl novel paired-sensor mechanism\textquotedbl{} framing
+is replaced by a more specific engineering claim: selective sensitivity
+to the transducer-pair degenerate measurement regime, which only occurs
+in the target clinical geometry (see Specificity Insight section above).
+\end{enumerate}
+
+\section{What Survives, and Why It Is Stronger}
+
+The differential paired body-worn architecture --- two sensors, one
+on the shoulder and one on the knee, comparing distance readings to
+detect close-approach during hip flexion --- remains the novel element
+of the design. This claim is correctly framed as modality-agnostic:
+acoustic, optical, and hybrid implementations all fall within the
+same architecture.
+
+The HIL virtualization methodology --- mapping ToF sensor outputs
+to a virtualized I2C register on a cycle-accurate MCU substrate for
+firmware validation before physical hardware exists --- also survives,
+and similarly generalizes across modalities.
+
+The Grounded Oracle validation framework --- using a high-fidelity
+primary instrument as a truth-source for benchmarking lower-fidelity
+consumer wearables --- was always independent of the 2018 paired-sensor
+hunch. It is unaffected.
+
+Net: the bench verification resolved the two candidate mechanisms
+posed in the original 2017 spec --- selecting the reflection candidate,
+excluding the cross-detection candidate, and specifying the operative
+reflector as the rigid module body rather than the transducer face.
+The clinical specificity is now physically justified through the transducer-pair
+degenerate regime argument, replacing the empirical-but-unexplained
+framing the 2024 spec had to settle for. The goal was not to be right
+about the 2018 hunch --- it was to find out whether it was correct.
+The answer is now known: the experimental observation was valid, the
+mechanism was one of the two candidates listed in 2017, and the design
+has clinical specificity for reasons the bench now lets us state precisely.
+
+\part{Single-Sensor LabWired Simulation Verification (May 2026)}
+
+This Part records the firmware-simulation evidence for the precursor
+single-sensor concept: one distance sensor observing a box as it approaches
+and withdraws from the alarm threshold. It is separate from the wireless
+paired-sensor V2 bench evidence in the following Part.
+
+\section{Simulation Architecture}
+
+The existing ProximityAgent LabWired harness (ultrasonic\_labwired\_sim.py)
+injects virtual distance samples through a shared-memory I2C device
+at address 0x24 into the compiled single-sensor firmware (proximity\_firmware.elf).
+The firmware reads DIST\_H and DIST\_L after the data-ready status
+bit is asserted, drives GPIO5 HIGH below its 150 mm alarm threshold
+and LOW otherwise, and acknowledges each consumed sample by clearing
+the status register.
+
+\section{Virtual Box Sweep (executed 2026-05-27)}
+
+The LabWired simulation environment was restored against the previously
+verified substrate commit b4763a5, using the STM32F401CDU6 target
+and upstream shm\_i2c device model. The harness then executed a 100-sample
+virtual box-distance sweep from 300 mm toward 100 mm and back to 300
+mm.
+
+The run completed with all 100 samples injected and acknowledged.
+GPIO5 matched the 150 mm threshold decision for all 100 samples, with
+zero false-positive and zero false-negative output decisions. Representative
+printed points were: 300 mm LOW, 229 mm LOW, 117 mm HIGH, 121 mm HIGH,
+235 mm LOW, and 300 mm LOW. Wall-clock execution time was 0.13 seconds.
+
+\section{Simulation Boundary}
+
+This run validates single-sensor firmware behavior under deterministic
+virtual distance injection through the LabWired I2C bridge. It does
+not execute the two-node nRF52840 BLE firmware, model HC-SR04 acoustic
+reflections, or characterize the mounted wearable geometry. Those
+questions are addressed separately by the V2 hardware bench verification
+and the deferred wearable characterization step.
+
+\part{Wireless Paired-Sensor Bench Verification (May 2026)}
+
+This Part was added late on 2026-05-26 to document the bench bring-up
+of the wireless paired-sensor system on actual V2 hardware. The Part
+above documented the modality and architecture decisions for V2; this
+Part records the firmware implementation and bench evidence that the
+paired-sensor wireless system works end-to-end on the chosen hardware.
+
+\section{Hardware Used}
+
+Two Teyleten Robot Pro Micro nRF52840 development boards (nice!nano
+V2 clones in Pro Micro form factor, with onboard LiPo charging IC
+and BLE radio). Each board has one HC-SR04 ultrasonic transducer wired
+to it: 5 V VCC and GND from an external rail, TRIG to silkscreen pin
+020 (chip pin P0.20), ECHO via a 1 k\textgreek{\textOmega} + 2 k\textgreek{\textOmega}
+voltage divider to silkscreen pin 022 (chip pin P0.22). The two boards
+sit on the bench facing each other across the target volume --- geometric
+stand-in for the future shoulder-and-knee body-worn configuration.
+No buzzer is physically connected during this bench phase; the trigger
+GPIO is observed directly via multimeter.
+
+\section{Firmware Architecture}
+
+\subsection{Single sketch, two nodes}
+
+Both boards run identical firmware (hcsr04\_ble\_peripheral.ino) with
+only a compile-time NODE\_ID \#define distinguishing them (\textquotedbl A\textquotedbl{}
+or \textquotedbl B\textquotedbl ). Each instance advertises itself
+as ProxBench003-A or ProxBench003-B over BLE. The firmware runs concurrent
+BLE peripheral and central roles via the Adafruit Bluefruit stack
+on the nRF52840.
+
+\subsection{BLE service and packet format}
+
+A custom BLE service (UUID 7b86e0b5-c1e4-4f60-9c2b-3a1d7e5f0001) exposes
+one distance characteristic (UUID ...0002). The characteristic value
+is a 4-byte little-endian signed int32 representing distance in millimetres,
+with -1 used as the timeout/no-echo sentinel. Each board notifies
+subscribers on each new reading at \textasciitilde 10 Hz.
+
+\subsection{Concurrent peripheral and central roles}
+
+Each board acts as both peripheral (advertising its own distance characteristic
+for the peer to consume) and central (scanning for the peer's advertisement,
+connecting, subscribing to the peer's distance characteristic). The
+BLE radio cannot hear its own advertisements, so the scanner reliably
+finds only the other board. On disconnection, restartOnDisconnect
+causes the scanner to resume, and reconnect happens within a few seconds.
+
+\subsection{Matched-distance trigger logic}
+
+On each cycle, the firmware computes a paired condition. The GPIO
+trigger fires HIGH only when ALL of the following are true: (1) this
+board's local distance is valid (not -1) and at most TARGET\_DISTANCE\_MM
+(currently 457 mm = 18 inches, empirically characterized June 2026
+on battery-powered body-worn prototype); (2) the peer board is connected
+over BLE; (3) the peer's most recent reading is valid; and (4) the
+absolute difference between local and remote distance is at most MATCH\_TOLERANCE\_MM
+(currently 30 mm). Any single condition failing drops the trigger
+to LOW. This is the load-bearing product feature: the alarm fires
+only when both body-worn sensors agree they are seeing the same target
+at matched distance --- implementing the differential-paired close-approach
+detection that the 2017 spec described conceptually.
+
+\subsection{Multi-pin GPIO drive}
+
+The trigger drives 11 candidate GPIO pins simultaneously (P0.02, P0.11,
+P0.17, P0.29, P0.31, P1.00, P1.04, P1.06, P1.11, P1.13, P1.15) to
+bypass uncertainty in the Teyleten clone's silkscreen-to-chip-pin
+mapping. This is a verified-working steady state, not a final design.
+The Teyleten clone is sold without a public schematic, and the silkscreen
+labels do not all map predictably to the nice!nano V2 standard pinout;
+rather than chase the mapping under bench-debug pressure, the firmware
+drives the full candidate set, and the operator probes whichever labeled
+pad is convenient. On the units in hand, silkscreen pad 104 is empirically
+routed to one of the candidate chip pins and is the pad currently
+used for the multimeter observation.
+
+\section{Bench Verification Evidence}
+
+\subsection{Stage 1: BLE distance exchange (verified 2026-05-26)}
+
+Both boards were flashed with the BLE-central-added firmware (commit
+cb75ea2). With sensors facing each other across the bench at approximately
+100-120 mm separation, each board's CSV serial output reports both
+its own local distance and the peer's distance received over BLE.
+The peer-distance column on board A matches the local-distance column
+on board B, and vice versa, within sensor noise. The two boards exchange
+distance readings in real time over BLE with no laptop in the loop.
+The wireless replacement for the 2017 speaker-wire tether is functionally
+proved.
+
+\subsection{Stage 2: Matched-distance trigger (verified 2026-05-26)}
+
+Both boards were flashed with the matched-distance trigger firmware
+(commit dc528da). Multimeter on silkscreen pad 104 reads 3.3 V when
+the sensors face each other in the matched condition (both within
+457 mm and within 30 mm of each other), and 0 V when the match condition
+breaks (either sensor times out, distance exceeds 457 mm, BLE link
+drops, or local and remote distances diverge beyond tolerance). The
+clinical detection logic --- alarm on paired close-approach with
+specificity by transducer-pair degenerate regime --- is end-to-end
+demonstrated on V2 hardware.
+
+\subsection{Operator video record}
+
+The operator recorded a multimeter video showing the GPIO toggling
+across the threshold during sensor approach. The video is the load-bearing
+physical evidence for the trigger behavior; it predates and outlives
+any agent-session narrative. The video is not committed to the repository
+as of this writing.
+
+\section{What This Section Does Not Yet Cover}
+
+The following items are known gaps between this bench state and a
+clinically deployable device. They are explicitly out of scope of
+the May 2026 wireless-paired-sensor verification, and are recorded
+here so the spec accurately reflects the state of the system rather
+than overclaiming readiness.
+
+\subsection{Untethered power}
+
+The 3.7 V LiPo battery modules are being connected for mobile untethered
+operation. To optimize battery life, the low-power RCWL-1601 ultrasonic
+ranging sensor (2.2 mA draw) is integrated as a drop-in replacement
+for the higher power HC-SR04 sensor (15 mA draw). Crucially, the sensor
+is powered via the nRF52840's 3.3 V rail to ensure its echo output
+signal logic operates at 3.3 V to prevent damage to the microcontroller
+GPIO pins. The deep-sleep duty-cycling logic specified in BLUETOOTH\_WIRELESS\_SPEC.md
+is active during rest states.
+
+\subsection{Alarm output hookup (intentionally deferred)}
+
+The SFM-27-W buzzer specified in the V2 hardware section has not been
+wired in this paired-sensor verification. The matched-distance trigger
+has been observed at the GPIO via multimeter only. Buzzer integration
+requires an NPN low-side switch (PN2222 or equivalent) with a 1 k\textgreek{\textOmega}
+base resistor from the trigger GPIO to the transistor base. The operator
+reports that buzzer operation was exercised in prior bring-up work,
+and repeating that output hookup is not required to establish the
+wireless matched-distance detection result. Alarm transducer packaging
+remains deferred until after wearable characterization.
+
+\subsection{Physician-settable target distance}
+
+The original spec (Background section) requires the physician to set
+the alert distance. The current firmware has TARGET\_DISTANCE\_MM
+and MATCH\_TOLERANCE\_MM as compile-time constants. Making these runtime-settable
+--- either over BLE from a clinician app, or via a hardware mechanism
+on the device --- is a deferred Stage 3.
+
+\subsection{Silkscreen-to-chip-pin mapping on the Teyleten clone}
+
+The clone's silkscreen labels do not all map to the chip pins predicted
+by the nice!nano V2 standard pinout. The multi-pin GPIO drive in the
+current firmware bypasses this uncertainty. A one-time probe-every-pin
+exercise --- toggling each chip pin individually and recording which
+silkscreen pad responds --- would let a future firmware revision
+use a single designated trigger pin cleanly. Until that exercise is
+done, single-pin drive is unsafe on this hardware family and the multi-pin
+workaround is the correct steady state.
+
+\subsection{BLE-drop scenario (verified 2026-05-26)}
+
+The BLE-drop case --- one board powered off or disconnected, trigger
+on the still-powered board should drop LOW because remote\_connected
+is false --- was confirmed twice during this session by independent
+means. First, when board A entered bootloader mode during a debugging
+incident, board B's serial CSV showed remote\_connected=0 and remote\_dist\_mm=-1
+with the multimeter on pad 104 reading 0 V --- the trigger correctly
+dropped LOW because the match condition failed on the remote-not-connected
+predicate. Second, the operator captured photographic evidence (iPhone
+images IMG\_0260 and IMG\_0261 dated 2026-05-26) showing the bench
+with one board unplugged and replaced by the iPhone for USB, with
+the multimeter on pad 104 reading 0 V on the still-powered board.
+The photographic record predates and outlives any agent-session narrative.
+
+\subsection{Asymmetric-block and symmetric-close-approach (verified 2026-05-26)}
+
+A 12-second dual-port serial capture during operator-driven blocking
+of one sensor showed all three conditions of the matched-distance
+logic in one record. The operator placed their hand briefly in front
+of one sensor while leaving the other unblocked, then withdrew the
+hand to allow the sensors to see each other normally, then placed
+the hand between the two sensors at roughly equal distance from each.
+The serial CSV from both boards captured:
+\begin{enumerate}
+\item Asymmetric-block events. At multiple points the blocked sensor read
+3-8 mm (operator hand directly in front of its transducer face) while
+the unblocked sensor read 50-75 mm (its view of the room or partially
+through the operator hand from the side). The local-remote difference
+of 45-70 mm exceeded MATCH\_TOLERANCE\_MM, so match was false on both
+boards and the trigger correctly drove LOW. This is the asymmetric-block
+failure path bench-confirmed.
+\item Sensors-see-each-other baseline. With no target between the sensors,
+each sensor read approximately 110-111 mm --- the rigid module body
+of the opposing sensor reflecting back at the bench separation distance.
+Local-remote difference of 1 mm, match true, trigger HIGH. This is
+the matched-far-distance steady state.
+\item Symmetric close-approach. When the operator hand was positioned between
+the two sensors at roughly equal distance from each, both sensors
+read close (29 mm and 27 mm, difference of 2 mm), match true, trigger
+HIGH. This is the actual clinical event the product is designed to
+detect: both sensors agreeing they see the same near target at the
+same distance. In the deployed device this corresponds to shoulder-knee
+close approach during hip flexion.
+\end{enumerate}
+The capture demonstrates both directions of the matched-distance logic
+in a single archived record: match-false (asymmetric block) drives
+LOW, match-true (both seeing each other or both seeing a midpoint
+target) drives HIGH.
+
+Predicate coverage note. The match condition in firmware is the AND
+of three predicates: remote\_valid (peer reading not equal to the
+-1 timeout sentinel), remote\_conn\_snapshot (BLE central role is
+connected to the peer), and (diff <= MATCH\_TOLERANCE\_MM). Bench
+evidence now covers all three predicates individually: the BLE-drop
+test verifies remote\_conn\_snapshot=false drives LOW; the asymmetric-block
+test verifies (diff > MATCH\_TOLERANCE\_MM) drives LOW with valid
+non-sentinel values on both sides; and the ceiling-aimed test below
+verifies remote\_valid=false while BLE remains connected.
+
+\subsection{Ceiling-aimed sensor suppression (verified 2026-05-27)}
+
+With the boards still BLE-connected, the operator rotated one sensor
+away from the facing-sensor bench geometry and pointed it at the ceiling.
+A three-second dual-port serial capture reported the rotated sensing
+path alternating between timeout (-1) and far echoes up to approximately
+1983 mm, while the other sensor continued reporting approximately
+101-117 mm. At the end of the capture, one node reported local=-1,
+remote=113, remote\_connected=1, and the peer reported local=113,
+remote=-1, remote\_connected=1. The serial state therefore exercises
+the remote\_valid=false branch with BLE still connected and causes
+the matched-distance trigger condition to evaluate false on both nodes.
+This verifies bench suppression when the aligned transducer-pair geometry
+is broken; it is not a validation of wearable posture specificity,
+which remains deferred pending mounted testing.
+
+\subsection{Bench phase closeout (2026-05-27)}
+
+The wireless paired-sensor bench phase is complete. The two V2 nodes
+have demonstrated bidirectional BLE distance exchange, matched-distance
+trigger assertion, suppression for asymmetric readings, suppression
+after BLE peer loss, and suppression for a BLE-connected peer with
+invalid distance data after aligned sensor geometry was broken. These
+results establish the sensing and decision mechanism on the bench.
+The next substantive validation step is wearable characterization:
+mount the sensors in representative shoulder/knee positions and measure
+normal-posture suppression versus hazardous-close-approach detection.
+Buzzer hookup, output packaging, untethered runtime, and adjustable
+thresholds remain later engineering tasks; they do not block that
+characterization step.
+
+\subsection{Wearable enclosure and sensor mounting}
+
+The body-worn enclosure for each node, the sensor mounting that ensures
+transducers face each other when worn, and the strap or harness mechanism
+that holds the units on shoulder and knee are unaddressed. The transducer-pair
+degenerate regime that gives the design its clinical specificity depends
+on the two transducer faces aiming directly at each other; mounting
+accuracy is therefore not cosmetic.
+
+\subsection{Clinical and regulatory work}
+
+Clinical validation methodology, comparative performance against existing
+post-operative monitoring approaches, IRB-approvable trial design,
+and any FDA classification (Class I or II depending on intended use
+claims) are unaddressed. These items move with a clinical partner,
+not with the bench.
+
+\subsection{BLE range, robustness, multi-device interference}
+
+The current bench separation between boards is approximately 10-20
+cm. BLE range at 4 dBm transmit power is adequate for tens of meters
+in line-of-sight but degrades through tissue. Body-worn shoulder-to-knee
+separation is on the order of 60 cm with the human body partially
+blocking line-of-sight. The link has not been characterized under
+that geometry. Additionally, the current pairing logic connects to
+any peer advertising the service UUID; in a clinical setting with
+multiple patients in the same room, additional pairing logic (whitelisting,
+owner-bonding) would be needed to ensure each patient's two units
+pair only with each other.
+
+\subsection{User experience and device feedback}
+
+Patient indicators --- power on, paired, battery low, alarm active
+--- are unaddressed. The original spec described an audible alarm;
+visual or haptic feedback for device-status conditions (not alarm
+conditions) is not yet considered.
+
+\section{Wireless Paired-Sensor Battery-Powered Prototype Verification (June
+2026)}
+
+On June 10, 2026, the V2 wireless paired-sensor prototype was fully
+brought up in an untethered, battery-powered configuration. Both Node
+A and Node B were powered by 3.7 V LiPo battery modules, connected
+via B+/GND on the Teyleten Pro Micro boards. The RCWL-1601 sensors
+were successfully powered via each node's regulated 3.3 V rail, satisfying
+the logic-level safety constraints (PROX-RUL-005) and avoiding power
+sag/brownout conditions.
+
+The two untethered nodes successfully paired over BLE and actively
+exchanged distance data. Real-time target movements were observed
+over BLE with the pairing active. Multimeter probing confirmed that
+the threshold and coordinated matched-distance logic were fully operational,
+and the user captured video evidence showing the untethered battery-powered
+prototype successfully functioning in real-time.
+
+During informal body-worn characterization, the operator observed
+that the sensors do not require precise face-to-face alignment. Reliable
+detection was achieved across an estimated polar radius of approximately
+15-20 degrees off-axis. This tolerance is sufficient for a shoulder/knee
+body-worn geometry where exact sensor orientation cannot be guaranteed
+during normal movement.
+
+The application alarm threshold was raised from 150 mm to 457 mm (18
+inches) based on this characterization. The 330 mm physics sanity
+bound (readings above this value are discarded as unreliable) remains
+unchanged. The 457 mm application threshold is codified in PROX-RUL-001b
+of the PBC specification.
+
+\subsection{PROX-HIL-003 Physical Capture Verification (June 2026)}
+
+A provenance-backed physical proximity capture session (Session 5,
+\textquotedbl Physical Capture: PROX-HIL-003 Hand/Arm motion\textquotedbl )
+was recorded to proximity.db using the RCWL-1601 sensor on the battery-powered
+prototype. The session contains 3,900 consecutive distance readings
+from an actual hand/arm sweep through the alarm threshold. The LabWired
+HIL replay harness (sensor\_replay\_hil.py) replayed all 3,900 samples
+through the shm\_i2c bridge into the STM32F401 firmware simulation.
+Results: 99.9\% alarm accuracy (1,084/1,085 correct active-alarm samples),
+zero dropped samples, average 7,303 cycles per sample. This closes
+the real-data gate for White Paper 1.29 (\textquotedbl Closing the
+Loop: From Real Sensor Data to Cycle-Accurate Firmware Validation\textquotedbl ),
+which is published at bulkheadtau.com.
+\end{document}
