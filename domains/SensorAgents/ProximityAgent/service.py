@@ -54,7 +54,7 @@ class ProximityAgentSystem(BaseDomain):
         db_path = self.PROXIMITY_DB_PATH
 
         if not db_path.exists():
-            return {"sessions_df": pd.DataFrame(), "readings_df": pd.DataFrame(), "metadata": {}}
+            raise FileNotFoundError(f"Proximity database not found: {db_path}")
 
         conn = sqlite3.connect(str(db_path))
 
@@ -85,6 +85,8 @@ class ProximityAgentSystem(BaseDomain):
         """Get readings for a specific session."""
         if session_id is None:
             return self.database["readings_df"].copy()
+        if session_id not in set(self.database["sessions_df"]["id"].tolist()):
+            raise KeyError(f"Session ID {session_id} not found in proximity database")
         df = self.database["readings_df"]
         return df[df['session_id'] == session_id].copy()
 
